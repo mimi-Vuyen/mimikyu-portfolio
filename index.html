@@ -15,14 +15,17 @@
     <div class="scroll-track" aria-hidden="true"><span></span></div>
     <div class="shell topbar">
       <a class="brand" href="#home"><span aria-hidden="true">✦</span> MIMIKYU</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="portfolio-nav" hidden><span data-en="Menu">Menu</span> <span aria-hidden="true">☰</span></button>
-      <nav id="portfolio-nav" aria-label="Portfolio">
-        <a href="#home" data-en="Home">Trang chủ</a>
-        <a href="#projects" data-en="Projects">Dự án</a>
-        <a href="#about" data-en="About">Giới thiệu</a>
-        <a href="#services" data-en="Services">Dịch vụ</a>
-        <a href="#contact" data-en="Contact">Liên hệ</a>
-      </nav>
+      <div class="menu-cluster">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="portfolio-nav" hidden><span data-en="Menu">Menu</span> <span class="menu-chevron" aria-hidden="true">⌄</span></button>
+        <nav id="portfolio-nav" aria-label="Portfolio">
+          <a href="#home" data-en="Home">Trang chủ</a>
+          <a href="#projects" data-en="Projects">Dự án</a>
+          <a href="#about" data-en="About">Giới thiệu</a>
+          <a href="#services" data-en="Services">Dịch vụ</a>
+          <a href="#process" data-en="Process">Quy trình</a>
+          <a href="#contact" data-en="Contact">Liên hệ</a>
+        </nav>
+      </div>
       <div class="languages" aria-label="Language">
         <button type="button" data-lang="vi" aria-pressed="true" aria-label="Tiếng Việt">VI</button>
         <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
@@ -30,24 +33,32 @@
     </div>
   </header>
   <main id="main">
-    <section id="home" class="hero shell">
+    <section id="home" class="hero shell hero-editorial">
+      <img class="hero-atmosphere" src="%BASE_URL%media/mimikyu-orbit.jpg" alt="" fetchpriority="high">
       <div class="hero-copy">
-        <p class="kicker">Hybrid Portfolio</p>
-        <h1>MIMIKYU<span>.</span></h1>
-        <p class="tagline" data-en="Hi, I’m Mimi.">Chào bạn, mình là Mimi.</p>
-        <p class="intro" data-en="I design websites and explore interactive storytelling through independent projects.">Mình thiết kế website và khám phá cách kể chuyện tương tác qua các dự án độc lập.</p>
-        <div class="actions">
-          <a class="button primary" href="#projects"><span data-en="Explore projects">Khám phá dự án</span> <span aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="#services" data-en="View services">Xem dịch vụ</a>
+        <p class="kicker">MIMIKYU / Hybrid Portfolio</p>
+        <h1 class="sr-only">MIMIKYU — Hybrid Portfolio</h1>
+        <div class="hero-chapters">
+          <div class="hero-chapter">
+            <h2 class="hero-line"><span data-en="A website with">Thiết kế web</span><span data-en="a story to tell.">có câu chuyện riêng.</span></h2>
+            <p class="intro" data-en="I’m Mimi. I design websites and explore interactive storytelling through independent projects.">Mình là Mimi. Mình thiết kế website và khám phá cách kể chuyện tương tác qua các dự án độc lập.</p>
+            <a class="hero-action" href="#projects"><span data-en="Explore projects">Khám phá dự án</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-chapter" hidden>
+            <h2 class="hero-line"><span data-en="Ideas made">Từ ý tưởng</span><span data-en="interactive.">đến tương tác.</span></h2>
+            <p class="intro" data-en="Explore motion, interfaces and the little details that make a website feel alive.">Khám phá chuyển động, giao diện và những chi tiết làm website sống động hơn.</p>
+            <a class="hero-action" href="#services"><span data-en="View services">Xem dịch vụ</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-chapter" hidden>
+            <h2 class="hero-line"><span data-en="Stories you">Câu chuyện</span><span data-en="can step into.">để tự khám phá.</span></h2>
+            <p class="intro" data-en="See how a project moves from its first idea to a testable prototype.">Xem cách một dự án đi từ ý tưởng đầu tiên đến bản chạy thử.</p>
+            <a class="hero-action" href="#process"><span data-en="See the process">Xem quy trình</span><span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </div>
       <div class="intro-sequence" id="intro-sequence">
         <div class="intro-scenes">
-          <figure class="intro-scene intro-portrait is-current">
-            <div class="intro-visual">
-              <img src="%BASE_URL%media/mimi-portrait.jpg" alt="Ảnh chân dung Mimi" data-alt-en="Portrait of Mimi" width="1086" height="1448" fetchpriority="high">
-            </div>
-          </figure>
+          <figure class="intro-scene intro-portrait is-current" aria-hidden="true"></figure>
           <figure class="intro-scene intro-web" aria-hidden="true">
             <div class="intro-visual intro-orbits" aria-hidden="true"><i></i><i></i><i></i></div>
             <figcaption data-en="Web design">Thiết kế web</figcaption>
@@ -57,15 +68,18 @@
             <figcaption data-en="Interactive storytelling">Kể chuyện tương tác</figcaption>
           </figure>
         </div>
-        <div class="intro-controls" hidden>
-          <button class="intro-play" type="button" aria-pressed="false" aria-controls="intro-sequence">
-            <span class="intro-play-icon" aria-hidden="true">Ⅱ</span>
+        <div class="portrait-stage">
+          <img src="%BASE_URL%media/mimi-portrait.jpg" alt="Ảnh chân dung Mimi" data-alt-en="Portrait of Mimi" width="1086" height="1448" fetchpriority="high">
+        </div>
+        <div class="intro-controls compact-controls" hidden>
+          <span class="chapter-count" aria-hidden="true">01 / 03</span>
+          <button class="scene-play" type="button" aria-pressed="false" aria-controls="intro-sequence">
+            <span class="scene-play-icon" aria-hidden="true">Ⅱ</span>
             <span class="sr-only" data-en="Pause the intro">Tạm dừng phần giới thiệu</span>
           </button>
-          <button type="button" class="intro-next" aria-controls="intro-sequence">
-            <span aria-hidden="true">→</span>
-            <span class="sr-only" data-en="Next scene">Cảnh tiếp theo</span>
-          </button>
+          <button type="button" class="scene-dot" data-scene="0" aria-current="true" aria-controls="intro-sequence"><span class="sr-only" data-en="Portrait scene">Cảnh chân dung</span></button>
+          <button type="button" class="scene-dot" data-scene="1" aria-controls="intro-sequence"><span class="sr-only" data-en="Web design scene">Cảnh thiết kế web</span></button>
+          <button type="button" class="scene-dot" data-scene="2" aria-controls="intro-sequence"><span class="sr-only" data-en="Storytelling scene">Cảnh kể chuyện tương tác</span></button>
         </div>
       </div>
     </section>
@@ -84,10 +98,13 @@
           <h3>The Last Station</h3><p class="status" data-en="In development">Đang phát triển</p>
           <p data-en="An independent game project centered on a railway station. Current work includes story, gameplay and a demo.">Dự án game độc lập lấy nhà ga làm bối cảnh. Mimi đang phát triển cốt truyện, gameplay và bản demo.</p>
           </div>
-          <img class="project-cover" src="%BASE_URL%media/tls-chapter-world.jpg" width="1440" height="900" alt="">
-          <details class="project-gallery">
-            <summary data-en="View more gameplay screenshots">Xem thêm giao diện game</summary>
+          <div class="project-gallery" aria-label="The Last Station">
+            <button class="gallery-open" type="button" aria-haspopup="dialog"><span class="gallery-open-label" data-en="Open image">Mở ảnh</span><span aria-hidden="true">↗</span></button>
             <div class="shot-grid" id="station-slides">
+              <figure>
+                <img src="%BASE_URL%media/tls-chapter-world.jpg" width="1440" height="900" alt="" loading="lazy">
+                <figcaption data-en="Chapter 1 · Outdoors">Chương 1 · Bên ngoài nhà đá</figcaption>
+              </figure>
               <figure>
                 <img src="%BASE_URL%media/tls-chapter-home.jpg" width="1440" height="900" alt="" loading="lazy">
                 <figcaption data-en="Chapter 1 · First house">Chương 1 · Căn nhà đầu tiên</figcaption>
@@ -97,12 +114,15 @@
                 <figcaption data-en="Journey menu · Character screen">Menu Hành trình · Màn hình nhân vật</figcaption>
               </figure>
             </div>
-            <div class="slide-toolbar" hidden>
-              <button class="slide-step slide-prev" type="button" aria-controls="station-slides"><span aria-hidden="true">←</span><span class="sr-only" data-en="Previous image">Ảnh trước</span></button>
-              <output class="slide-counter" aria-live="polite"></output>
-              <button class="slide-step slide-next" type="button" aria-controls="station-slides"><span aria-hidden="true">→</span><span class="sr-only" data-en="Next image">Ảnh sau</span></button>
+            <div class="slide-toolbar compact-controls station-scenes" hidden>
+              <button class="scene-play" type="button" aria-pressed="false" aria-controls="station-slides">
+                <span class="scene-play-icon" aria-hidden="true">Ⅱ</span><span class="sr-only" data-en="Pause the project slides">Tạm dừng slide dự án</span>
+              </button>
+              <button class="scene-dot" type="button" data-scene="0" aria-current="true" aria-controls="station-slides"><span data-en="Outdoors">Ngoài nhà</span></button>
+              <button class="scene-dot" type="button" data-scene="1" aria-controls="station-slides"><span data-en="First house">Trong nhà</span></button>
+              <button class="scene-dot" type="button" data-scene="2" aria-controls="station-slides"><span data-en="Character">Nhân vật</span></button>
             </div>
-          </details>
+          </div>
         </article>
         <article class="panel project starlit motion-card" data-category="web">
           <div class="project-type" data-en="Interactive web">Web tương tác</div>
@@ -124,7 +144,8 @@
         </article>
       </div>
     </section>
-    <section id="about" class="shell section split reveal about-motion">
+    <section id="about" class="shell section split about-motion">
+      <div class="about-surface" aria-hidden="true"></div>
       <div><p class="kicker" data-en="About">Giới thiệu</p><h2 data-en="I’m Mimi.">Mình là Mimi.</h2></div>
       <p class="body-copy" data-en="My work brings together web design, interactive storytelling and independent game development. I’m building a freelance practice alongside personal projects such as The Last Station.">Mình kết hợp thiết kế web, kể chuyện tương tác và phát triển game độc lập. Mình đang xây dựng công việc freelance song song với các dự án cá nhân như The Last Station.</p>
       <div class="focus-list" aria-label="Lĩnh vực sáng tạo"><span data-en="Web design">Thiết kế web</span><span data-en="Interactive storytelling">Kể chuyện tương tác</span><span data-en="Independent games">Game độc lập</span></div>
@@ -152,16 +173,57 @@
           <div class="card-detail" id="card-detail-5"><div><p data-en="A small web prototype for a story or an experience visitors can explore.">Nguyên mẫu web quy mô nhỏ cho câu chuyện hoặc trải nghiệm để người xem tự khám phá.</p></div></div>
         </article>
       </div>
+      <aside class="motion-service">
+        <h3 data-en="Web motion design">Thiết kế chuyển động cho web</h3>
+        <p data-en="Prototype an animated hero, scroll reveals or interactive project previews.">Dựng thử phần mở đầu chuyển động, hiệu ứng hiện nội dung khi cuộn hoặc trình xem dự án tương tác.</p>
+      </aside>
       <div class="actions"><a class="button secondary" href="#contact" data-en="Discuss your project ↗">Trao đổi về dự án của bạn ↗</a></div>
+    </section>
+    <section id="process" class="shell section process-section">
+      <p class="kicker" data-en="Process">Quy trình</p>
+      <h2 data-en="From first idea to first release">Từ ý tưởng đến bản chạy thử</h2>
+      <ol class="process-list">
+        <li><h3 data-en="Define the goal">Làm rõ mục tiêu</h3><p data-en="Identify who will visit, what they need and what they should be able to do on the site.">Xác định ai sẽ vào trang, họ cần gì và thao tác nào cần dễ tìm nhất.</p></li>
+        <li><h3 data-en="Build a prototype">Dựng bản mẫu</h3><p data-en="Sketch the layout, establish the visual direction and prototype the key interactions.">Phác bố cục, chọn hướng hình ảnh và dựng thử các tương tác chính.</p></li>
+        <li><h3 data-en="Test and refine">Thử và tinh chỉnh</h3><p data-en="Review the site on desktop and mobile, then iterate based on feedback.">Xem thử trên máy tính và điện thoại, rồi tinh chỉnh theo phản hồi.</p></li>
+      </ol>
+    </section>
+    <section id="concept" class="shell section concept-section">
+      <figure class="concept-art">
+        <img src="%BASE_URL%media/mimikyu-orbit.jpg" width="1672" height="941" alt="" loading="lazy">
+        <figcaption data-en="AI-generated artwork for an original concept">Hình minh họa AI cho concept tự thực hiện</figcaption>
+      </figure>
+      <div>
+        <p class="kicker" data-en="Design concept">Concept thiết kế</p>
+        <h2>Orbit</h2>
+        <p data-en="A visual concept for a creative studio landing page, built around large type, a sculptural image and cursor-responsive light.">Concept hình ảnh cho landing page của một studio sáng tạo, với chữ lớn, hình khối điêu khắc và ánh sáng phản hồi theo chuột.</p>
+        <a class="hero-text-link" href="#contact" data-en="Discuss a similar concept ↗">Trao đổi về một concept tương tự ↗</a>
+      </div>
     </section>
     <section id="contact" class="shell section contact reveal">
       <div class="contact-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
       <p class="kicker" data-en="Contact">Liên hệ</p>
       <h2 data-en="Have a project in mind?">Bạn đang có ý tưởng cho một dự án?</h2>
+      <p class="contact-intro" data-en="Let’s talk about your website, redesign or interactive idea.">Cùng trao đổi về website mới, thiết kế lại giao diện hoặc một ý tưởng tương tác.</p>
       <p id="contact-pending" data-en="Contact details will appear here once confirmed.">Thông tin liên hệ sẽ được cập nhật sau khi xác nhận.</p>
       <div class="actions" id="contact-links"></div>
     </section>
   </main>
+  <dialog class="project-viewer" aria-labelledby="project-viewer-title">
+    <div class="viewer-header">
+      <h2 id="project-viewer-title">The Last Station</h2>
+      <form method="dialog"><button class="viewer-button" autofocus><span aria-hidden="true">×</span><span class="sr-only" data-en="Close">Đóng</span></button></form>
+    </div>
+    <figure>
+      <img class="viewer-image" alt="">
+      <figcaption class="viewer-caption" aria-live="polite"></figcaption>
+    </figure>
+    <div class="viewer-controls">
+      <button class="viewer-button" type="button" data-step="-1"><span aria-hidden="true">←</span><span class="sr-only" data-en="Previous image">Ảnh trước</span></button>
+      <span class="viewer-count"></span>
+      <button class="viewer-button" type="button" data-step="1"><span aria-hidden="true">→</span><span class="sr-only" data-en="Next image">Ảnh sau</span></button>
+    </div>
+  </dialog>
   <footer class="footer-wrap">
     <div class="shell footer">
       <a class="brand" href="#home"><span aria-hidden="true">✦</span> MIMIKYU</a>
