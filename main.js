@@ -2,7 +2,7 @@ import { contact } from './contact.js'
 
 const contactLinks = document.querySelector('#contact-links')
 const channels = [
-  ['Email', 'Viết cho Mimi', 'Write to Mimi', contact.email && 'mailto:' + contact.email],
+  ['Email', 'Viết cho Vuyen', 'Write to Vuyen', contact.email && 'mailto:' + contact.email],
   ['Hotline', 'Gọi trực tiếp', 'Call directly', contact.phone && 'tel:+84' + contact.phone.slice(1)],
   ['Vlancer', 'Hồ sơ freelance', 'Freelance profile', contact.vlancer],
   ['Upwork', 'Hợp tác qua Upwork', 'Work together on Upwork', contact.upwork],
