@@ -15,8 +15,8 @@ for (const [label, title, englishTitle, url] of channels) {
   heading.textContent = title
   heading.dataset.en = englishTitle
   const link = document.createElement('a')
-  link.className = 'button primary'
-  link.textContent = (label === 'Hotline' ? contact.phone : label) + ' ↗'
+  link.className = 'contact-link'
+  link.textContent = label === 'Email' ? contact.email : label === 'Hotline' ? contact.phone : label
   link.href = url
   channel.append(heading, link)
   contactLinks.append(channel)
@@ -43,7 +43,7 @@ function setLanguage(language) {
   for (const button of languageButtons) {
     button.setAttribute('aria-pressed', String(button.dataset.lang === language))
   }
-  document.querySelectorAll('main h2, main h3, .tagline').forEach(title => {
+  document.querySelectorAll('main h2, main h3, .contact h2, .contact h3, .tagline').forEach(title => {
     const bounds = title.getBoundingClientRect()
     if (bounds.bottom > 0 && bounds.top < innerHeight) animateHeading(title)
   })
@@ -501,7 +501,7 @@ const scrollLayers = [
     element, anchor: serviceAnchor, start: serviceStops[index], end: serviceStops[index + 1],
     x: (index - 1) * 92, y: index === 1 ? 108 : 72, angle: -27, axis: '1 ' + (index - 1) * .52 + ' 0', scale: .86, initialOpacity: .12,
   })),
-  ...[...document.querySelectorAll('.motion-service, .process-list > li, .concept-art, .concept-section > div, .contact-channel')].map(element => {
+  ...[...document.querySelectorAll('.motion-service, .process-list > li, .concept-art, .concept-section > div')].map(element => {
     const index = [...element.parentElement.children].indexOf(element)
     const direction = index % 3 - 1
     return {
@@ -510,6 +510,10 @@ const scrollLayers = [
       axis: direction ? '0.24 1 0' : '1 0 0', scale: .91, initialOpacity: .26,
     }
   }),
+  ...[...document.querySelectorAll('.contact-channel')].map((element, index) => ({
+    element, start: .99 - index * .045, end: .72 - index * .045,
+    x: 0, y: 30, angle: -12, axis: '1 0 0', scale: .98, initialOpacity: .45,
+  })),
 ].filter(layer => layer.element)
 
 let scrollLayerFrame = 0

@@ -200,14 +200,6 @@
         <a class="hero-text-link" href="#contact" data-en="Discuss a similar concept ↗">Trao đổi về một concept tương tự ↗</a>
       </div>
     </section>
-    <section id="contact" class="shell section contact reveal">
-      <div class="contact-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
-      <p class="kicker" data-en="Contact">Liên hệ</p>
-      <h2 data-en="Have a project in mind?">Bạn đang có ý tưởng cho một dự án?</h2>
-      <p class="contact-intro" data-en="Let’s talk about your website, redesign or interactive idea.">Cùng trao đổi về website mới, thiết kế lại giao diện hoặc một ý tưởng tương tác.</p>
-      <p id="contact-pending" data-en="Contact details will appear here once confirmed.">Thông tin liên hệ sẽ được cập nhật sau khi xác nhận.</p>
-      <div class="actions" id="contact-links"></div>
-    </section>
   </main>
   <dialog class="project-viewer" aria-labelledby="project-viewer-title">
     <div class="viewer-header">
@@ -225,9 +217,22 @@
     </div>
   </dialog>
   <footer class="footer-wrap">
+    <img class="footer-landscape" src="%BASE_URL%media/station-concept-platform.png" alt="" loading="lazy" decoding="async">
+    <section id="contact" class="shell section contact">
+      <p class="kicker" data-en="Contact">Liên hệ</p>
+      <h2 data-en="Have a project in mind?">Bạn đang có ý tưởng cho một dự án?</h2>
+      <p class="contact-intro" data-en="Let’s talk about your website, redesign or interactive idea.">Cùng trao đổi về website mới, thiết kế lại giao diện hoặc một ý tưởng tương tác.</p>
+      <p id="contact-pending" data-en="Contact details will appear here once confirmed.">Thông tin liên hệ sẽ được cập nhật sau khi xác nhận.</p>
+      <div id="contact-links"></div>
+    </section>
     <div class="shell footer">
       <a class="brand" href="#home"><span aria-hidden="true">✦</span> Vuyen</a>
-      <a class="button secondary footer-return" href="#home"><span data-en="Back to top">Về đầu trang</span><span aria-hidden="true">↑</span></a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#projects" data-en="Projects">Dự án</a>
+        <a href="#services" data-en="Services">Dịch vụ</a>
+        <a href="#about" data-en="About">Giới thiệu</a>
+      </nav>
+      <a class="footer-return" href="#home"><span data-en="Back to top">Về đầu trang</span> <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
 </body>
